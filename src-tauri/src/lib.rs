@@ -7,6 +7,8 @@ mod autostart;
 mod catalog;
 pub mod cli;
 mod clipboard;
+#[cfg(target_os = "macos")]
+mod clipboard_restore;
 mod commands;
 mod helpers;
 mod input;
