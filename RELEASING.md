@@ -16,9 +16,10 @@ the release workflow defaults to macOS arm64 and creates a draft release.
 ## macOS build
 
 Install Rust, Bun, Command Line Tools (or full Xcode), and the native prerequisites
-listed in BUILD.md. Ensure `src-tauri/resources/models/silero_vad_v4.onnx` exists;
-BUILD.md documents its upstream download URL. FFmpeg with libopus is an external
-runtime dependency for Codex ASR, not bundled with the application.
+listed in BUILD.md. The VAD model `src-tauri/resources/models/silero-vad-v6.2-F32.gguf`
+is tracked in the repository; AGENTS.md documents its upstream download URL. FFmpeg
+with libopus is an external runtime dependency for Codex ASR, not bundled with the
+application.
 
 ```sh
 bun install --frozen-lockfile

@@ -6,3 +6,4 @@ pub mod model;
 pub mod model_capabilities;
 pub mod openai_asr;
 pub mod transcription;
+pub mod transcription_jobs;
