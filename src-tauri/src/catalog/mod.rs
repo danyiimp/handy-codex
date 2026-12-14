@@ -116,6 +116,11 @@ struct CatalogFile {
     sha256: String,
 }
 
+#[derive(Deserialize)]
+struct ForkCatalog {
+    models: Vec<CatalogModel>,
+}
+
 #[derive(Deserialize, Default)]
 struct ModelResults {
     /// Error percent per language identity, measured at the default quant.
@@ -305,12 +310,15 @@ impl From<&CatalogModel> for ModelDescriptor {
 /// stays out of [`ModelDescriptor`] (mirrors, results) can
 /// be looked up separately.
 static ROOT: Lazy<CatalogRoot> = Lazy::new(|| {
-    let root: CatalogRoot = serde_json::from_str(include_str!("catalog.json"))
+    let mut root: CatalogRoot = serde_json::from_str(include_str!("catalog.json"))
         .expect("bundled catalog.json is valid JSON matching the catalog schema");
     assert_eq!(
         root.schema, SCHEMA,
         "bundled catalog.json has an unsupported schema"
     );
+    let fork: ForkCatalog = serde_json::from_str(include_str!("fork_models.json"))
+        .expect("bundled fork_models.json matches the catalog model shape");
+    root.models.extend(fork.models);
     root
 });
 

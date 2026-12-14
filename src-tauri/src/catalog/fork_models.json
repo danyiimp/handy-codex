@@ -1,0 +1,56 @@
+{
+  "models": [
+    {
+      "id": "GigaAM-Dev",
+      "name": "GigaAM-Dev",
+      "description": "Russian dictation tuned for developer and AI terms (GigaAM v4 fine-tune).",
+      "repository": "alesha-pro/GigaAM-Dev-GGUF",
+      "revision": "102584fc3d286fb9bbfdffdec223141fe8000a2f",
+      "family": "gigaam",
+      "languages": ["ru", "en"],
+      "capabilities": {
+        "streaming": false,
+        "translate": false,
+        "languageDetection": false,
+        "timestamps": true,
+        "diarize": false
+      },
+      "quant": "Q8_0",
+      "role": "asr",
+      "minEngine": "0.6.0",
+      "files": {
+        "Q8_0": {
+          "filename": "GigaAM-Dev-Q8_0.gguf",
+          "size": 255076352,
+          "sha256": "058bf20a7e3ad2184b25178aa4ec00fcaf6f7622d4563641521d0e98f6b7448b"
+        }
+      }
+    },
+    {
+      "id": "GigaAM-Dev-10K",
+      "name": "GigaAM-Dev 10K",
+      "description": "GigaAM-Dev with 10,000 more technical spellings; switches to Latin more eagerly on everyday speech.",
+      "repository": "alesha-pro/GigaAM-Dev-GGUF",
+      "revision": "102584fc3d286fb9bbfdffdec223141fe8000a2f",
+      "family": "gigaam",
+      "languages": ["ru", "en"],
+      "capabilities": {
+        "streaming": false,
+        "translate": false,
+        "languageDetection": false,
+        "timestamps": true,
+        "diarize": false
+      },
+      "quant": "Q8_0",
+      "role": "asr",
+      "minEngine": "0.6.0",
+      "files": {
+        "Q8_0": {
+          "filename": "GigaAM-Dev-10K-Q8_0.gguf",
+          "size": 255076352,
+          "sha256": "357dd506d0b4420600d8167e0beccdfceadc522a018622a406a3a03d9d22cc85"
+        }
+      }
+    }
+  ]
+}
